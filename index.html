@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Appointment Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Doctor Appointment Booking</h1>
+      <p class="subtitle">Fill in the details below to book your appointment.</p>
+    </header>
+
+    <form id="appointmentForm" novalidate>
+      <div class="field">
+        <label for="patientName">Your Name</label>
+        <input type="text" id="patientName" placeholder="e.g. Priya Sharma" autocomplete="name">
+        <small class="error" id="nameError"></small>
+      </div>
+
+      <div class="field">
+        <label for="doctor">Select Doctor</label>
+        <select id="doctor">
+          <option value="">-- Choose a doctor --</option>
+          <option value="Dr. Anil Mehta|General Physician">Dr. Anil Mehta (General Physician)</option>
+          <option value="Dr. Sarah Thomas|Cardiologist">Dr. Sarah Thomas (Cardiologist)</option>
+          <option value="Dr. Rahul Verma|Dermatologist">Dr. Rahul Verma (Dermatologist)</option>
+          <option value="Dr. Meena Iyer|Pediatrician">Dr. Meena Iyer (Pediatrician)</option>
+          <option value="Dr. John Mathew|Orthopedic">Dr. John Mathew (Orthopedic)</option>
+        </select>
+        <small class="error" id="doctorError"></small>
+      </div>
+
+      <div class="field">
+        <label for="appointmentDate">Appointment Date</label>
+        <input type="date" id="appointmentDate">
+        <small class="error" id="dateError"></small>
+      </div>
+
+      <div class="field">
+        <span class="label">Preferred Time Slot</span>
+        <div class="slots" id="timeSlots"></div>
+        <small class="error" id="slotError"></small>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Book Appointment</button>
+        <button type="reset" class="btn secondary">Clear</button>
+      </div>
+    </form>
+
+    <section id="confirmation" class="confirmation hidden" aria-live="polite">
+      <h2>Appointment Confirmed</h2>
+      <table>
+        <tr><th>Booking ID</th><td id="outId"></td></tr>
+        <tr><th>Patient Name</th><td id="outName"></td></tr>
+        <tr><th>Doctor</th><td id="outDoctor"></td></tr>
+        <tr><th>Specialization</th><td id="outSpecialty"></td></tr>
+        <tr><th>Date</th><td id="outDate"></td></tr>
+        <tr><th>Time Slot</th><td id="outSlot"></td></tr>
+      </table>
+      <button type="button" id="newBooking" class="btn primary">Book Another</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

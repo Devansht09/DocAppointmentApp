@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #eef3f8;
+  color: #1f2d3d;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+}
+
+.container {
+  background: #fff;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  padding: 32px;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  color: #0b5ed7;
+}
+
+.subtitle {
+  color: #5c6b7a;
+  margin-top: 4px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+label,
+.label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #c8d3df;
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #0b5ed7;
+  box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.15);
+}
+
+.invalid {
+  border-color: #d93025 !important;
+}
+
+.error {
+  color: #d93025;
+  font-size: 0.85rem;
+  min-height: 1em;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Time slots */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.slots input {
+  display: none;
+}
+
+.slots label {
+  font-weight: 500;
+  text-align: center;
+  padding: 9px 4px;
+  border: 1px solid #c8d3df;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.slots label:hover {
+  border-color: #0b5ed7;
+}
+
+.slots input:checked + label {
+  background: #0b5ed7;
+  border-color: #0b5ed7;
+  color: #fff;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn {
+  flex: 1;
+  padding: 11px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #0b5ed7;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #094db1;
+}
+
+.btn.secondary {
+  background: #e7edf3;
+  color: #1f2d3d;
+}
+
+.btn.secondary:hover {
+  background: #d7e0e9;
+}
+
+/* Confirmation */
+.confirmation h2 {
+  color: #198754;
+  margin-bottom: 16px;
+}
+
+.confirmation table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.confirmation th,
+.confirmation td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e3e9ef;
+}
+
+.confirmation th {
+  width: 40%;
+  color: #5c6b7a;
+  font-weight: 600;
+}
+
+.confirmation .btn {
+  width: 100%;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 420px) {
+  .slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
